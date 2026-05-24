@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyle's Option A Workout Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1D9E75;--green-light:#E1F5EE;--green-dark:#0F6E56;
+  --amber:#EF9F27;--amber-light:#FAEEDA;
+  --blue:#378ADD;--blue-light:#E6F1FB;
+  --coral:#D85A30;--coral-light:#FAECE7;
+  --g50:#F8F8F6;--g100:#EFEFEC;--g200:#DDDDD8;
+  --g400:#9B9B94;--g700:#3E3E3A;--g900:#1A1A18;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+body{font-family:var(--sans);background:var(--g50);color:var(--g900);line-height:1.6;max-width:900px;margin:0 auto}
+.header{background:var(--g900);color:white;padding:2.5rem 1.5rem 2rem;position:relative;overflow:hidden;border-radius:0 0 16px 16px;margin-bottom:2rem}
+.header::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(29,158,117,.15)}
+.htag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green);border:1px solid rgba(29,158,117,.4);border-radius:20px;padding:4px 12px;margin-bottom:.75rem}
+h1{font-family:var(--serif);font-size:clamp(1.8rem,5vw,2.8rem);font-weight:400;line-height:1.15;margin-bottom:.5rem}
+.hsub{font-size:14px;color:rgba(255,255,255,.5);max-width:480px}
+.hpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.25rem}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:4px 12px;font-size:12px;color:rgba(255,255,255,.65)}
+.pill b{color:white}
+.wrap{padding:0 1.25rem}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:1.75rem}
+@media(max-width:560px){.week-grid{grid-template-columns:repeat(4,1fr)}}
+.dc{background:white;border-radius:10px;border:1px solid var(--g200);padding:.75rem .5rem;text-align:center}
+.dc.str{border-color:var(--green);background:var(--green-light)}
+.dc.crd{border-color:var(--blue);background:var(--blue-light)}
+.dc.rst{background:var(--g100)}
+.dn{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g400);margin-bottom:3px}
+.dc.str .dn{color:var(--green-dark)} .dc.crd .dn{color:#185FA5}
+.dt{font-size:12px;font-weight:500;color:var(--g700);line-height:1.3}
+.dc.str .dt{color:var(--green-dark)} .dc.crd .dt{color:#185FA5} .dc.rst .dt{color:var(--g400)}
+.callout{background:var(--amber-light);border:1px solid var(--amber);border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:1.75rem}
+.callout-title{font-weight:600;font-size:13px;color:#633806;margin-bottom:5px}
+.callout ul{list-style:none;font-size:13px;color:#854F0B}
+.callout li{padding:2px 0;display:flex;gap:7px}
+.callout li::before{content:'→';flex-shrink:0}
+.day-hdr{display:flex;align-items:center;gap:.875rem;margin-bottom:1.25rem;padding-bottom:.875rem;border-bottom:2px solid var(--g100);margin-top:2.25rem}
+.badge{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;flex-shrink:0}
+.bp{background:var(--coral-light);color:var(--coral)}
+.bl{background:var(--amber-light);color:#854F0B}
+.br{background:var(--blue-light);color:#185FA5}
+.bc{background:var(--green-light);color:var(--green-dark)}
+.day-hdr h2{font-family:var(--serif);font-size:1.4rem;font-weight:400}
+.day-hdr p{font-size:13px;color:var(--g400);margin-top:1px}
+.ex{background:white;border:1px solid var(--g200);border-radius:14px;margin-bottom:1rem;overflow:hidden}
+.ex.nw{border-color:var(--green)}
+.nbadge{display:inline-block;background:var(--green);color:white;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-left:7px;vertical-align:middle}
+.ex-top{display:grid;grid-template-columns:1fr 160px;gap:.875rem;padding:1.1rem 1.25rem;align-items:start}
+@media(max-width:500px){.ex-top{grid-template-columns:1fr}}
+.ex-name{font-weight:600;font-size:15px;color:var(--g900);margin-bottom:3px}
+.muscles{font-size:11px;color:var(--g400);margin-top:4px}
+.chips{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}
+.chip{background:var(--g50);border:1px solid var(--g200);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:500;color:var(--g700)}
+
+/* ── IMAGE UPLOAD SLOT ── */
+.img-slot{width:160px;height:110px;border-radius:8px;border:2px dashed var(--g200);background:var(--g50);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;transition:border-color .2s,background .2s;flex-shrink:0}
+.img-slot:hover{border-color:var(--green);background:var(--green-light)}
+.img-slot input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.img-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.img-slot .placeholder{display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;z-index:1}
+.img-slot .cam-icon{font-size:24px;color:var(--g400)}
+.img-slot .placeholder span{font-size:11px;color:var(--g400);text-align:center;padding:0 8px}
+.img-slot .remove-btn{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:white;border:none;border-radius:50%;width:22px;height:22px;font-size:14px;line-height:22px;text-align:center;cursor:pointer;display:none;z-index:2}
+.img-slot.has-img .remove-btn{display:block}
+.img-slot.has-img .placeholder{display:none}
+@media(max-width:500px){.img-slot{width:100%;height:160px}}
+
+.cues{border-top:1px solid var(--g100);padding:.875rem 1.25rem;background:var(--g50)}
+.cues-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400);margin-bottom:7px}
+.cues ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3px 1.25rem}
+@media(max-width:480px){.cues ul{grid-template-columns:1fr}}
+.cues li{font-size:13px;color:var(--g700);display:flex;gap:5px;align-items:baseline}
+.cues li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.wo{border-top:1px solid var(--g100);padding:.625rem 1.25rem;background:#FFF9F0;font-size:12px;color:#854F0B}
+.wo b{font-weight:600}
+.cardio-card{background:white;border:1px solid var(--g200);border-radius:14px;padding:1.25rem;margin-bottom:1rem}
+.cardio-title{font-weight:600;font-size:15px;margin-bottom:10px}
+.irow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--g100);font-size:13px}
+.irow:last-child{border-bottom:none}
+.idot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.section-title{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--g900);margin-bottom:1rem;margin-top:2.5rem}
+.overload-wrap{background:white;border-radius:14px;border:1px solid var(--g200);overflow:hidden;margin-bottom:3rem}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--g900);color:white;font-size:11px;font-weight:500;letter-spacing:.04em;text-align:left;padding:9px 12px}
+td{padding:9px 12px;border-bottom:1px solid var(--g100);color:var(--g700)}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--g50)}
+.ih{font-size:11px;color:var(--g400);font-style:italic}
+.footer{text-align:center;color:var(--g400);font-size:12px;padding:0 1.25rem 2.5rem}
+.footer b{color:var(--g700)}
+.green-note{background:var(--green-light);border:1px solid var(--green);border-radius:12px;padding:1rem 1.25rem;margin-top:.75rem}
+.green-note b{color:var(--green-dark)}
+.green-note p{font-size:13px;color:var(--green-dark)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="htag">Option A — Refined Plan</div>
+  <h1>Kyle's Updated<br>Workout Routine</h1>
+  <p class="hsub">Same weekly structure, upgraded exercises — more pull volume, progressive overload tracking, and structured cardio.</p>
+  <div class="hpills">
+    <div class="pill"><b>HR:</b> &le;150 bpm</div>
+    <div class="pill"><b>Equipment:</b> DB (up to 52 lb) + bands + bike</div>
+    <div class="pill"><b>Days:</b> 4 strength + 4&ndash;6 cardio/week</div>
+    <div class="pill"><b>Medical:</b> Aortic stenosis &mdash; no maximal effort</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="week-grid">
+  <div class="dc str"><div class="dn">Mon</div><div class="dt">Push + Face Pulls</div></div>
+  <div class="dc str"><div class="dn">Tue</div><div class="dt">Legs + Core</div></div>
+  <div class="dc crd"><div class="dn">Wed</div><div class="dt">Bike steady</div></div>
+  <div class="dc str"><div class="dn">Thu</div><div class="dt">Pull A</div></div>
+  <div class="dc str"><div class="dn">Fri</div><div class="dt">Pull B &#9733;</div></div>
+  <div class="dc crd"><div class="dn">Sat</div><div class="dt">Bike intervals</div></div>
+  <div class="dc rst"><div class="dn">Sun</div><div class="dt">Rest / walk</div></div>
+</div>
+
+<div class="callout">
+  <div class="callout-title">What changed from your current routine</div>
+  <ul>
+    <li>Added band face pulls to Monday &mdash; balances pushing, protects shoulder health</li>
+    <li>Added dumbbell step-ups to Tuesday legs day &mdash; more glute/quad volume</li>
+    <li>Replaced Friday &ldquo;Full Body Light&rdquo; with dedicated Pull B &mdash; fixes push/pull imbalance</li>
+    <li>Saturday bike becomes your interval session &mdash; structured effort within HR limit</li>
+    <li>Progressive overload log added &mdash; record weights every session</li>
+    <li>Tap any camera icon to add your own form reference photo &mdash; saves automatically</li>
+  </ul>
+</div>
+
+<!-- ═══ MONDAY ═══ -->
+<div class="day-hdr">
+  <div class="badge bp">MON</div>
+  <div><h2>Monday &mdash; Push + Shoulder Health</h2><p>Chest &middot; Shoulders &middot; Triceps &middot; Rear delts (new)</p></div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Dumbbell Floor Press</div>
+      <div class="muscles">Primary: chest &middot; Secondary: front delts, triceps</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">8&ndash;12 reps</div><div class="chip">60&ndash;90 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_floor_press">
+      <input type="file" accept="image/*" onchange="saveImg('floor_press',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('floor_press',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Lie flat, knees bent, feet flat on floor</li>
+    <li>Dumbbells at chest height, elbows at ~45&deg;</li>
+    <li>Press up until arms fully extended</li>
+    <li>Lower slowly until triceps touch floor</li>
+    <li>Keep wrists straight, not bent back</li>
+    <li>Don&rsquo;t arch your lower back off the mat</li>
+  </ul></div>
+  <div class="wo"><b>Watch out:</b> Flaring elbows out wide stresses the shoulder. Keep them at 45&deg; to your torso, not 90&deg;.</div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Dumbbell Shoulder Press (seated)</div>
+      <div class="muscles">Primary: front &amp; side delts &middot; Secondary: triceps, upper traps</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">8&ndash;12 reps</div><div class="chip">60&ndash;90 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_shoulder_press">
+      <input type="file" accept="image/*" onchange="saveImg('shoulder_press',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('shoulder_press',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Sit upright, back supported if possible</li>
+    <li>Dumbbells at ear height, elbows at 90&deg;</li>
+    <li>Press straight up &mdash; don&rsquo;t let them drift forward</li>
+    <li>Exhale on the press, inhale on the way down</li>
+    <li>Stop just short of locking elbows at top</li>
+    <li>Controlled descent &mdash; 2 seconds down</li>
+  </ul></div>
+  <div class="wo"><b>Watch out:</b> Starting from below jaw level puts unnecessary strain on the rotator cuff. Always begin from ear height.</div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Lateral Raises</div>
+      <div class="muscles">Primary: side (medial) delts &middot; Secondary: front delts, traps</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">12&ndash;15 reps</div><div class="chip">45&ndash;60 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_lateral_raise">
+      <input type="file" accept="image/*" onchange="saveImg('lateral_raise',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('lateral_raise',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Slight bend in elbow throughout</li>
+    <li>Raise to shoulder height &mdash; no higher</li>
+    <li>Lead with your elbows, not your hands</li>
+    <li>Tilt pinky up slightly at the top</li>
+    <li>3 seconds on the way down</li>
+    <li>Avoid shrugging &mdash; keep shoulders down</li>
+  </ul></div>
+  <div class="wo"><b>Watch out:</b> Using momentum and swinging. Go lighter with strict slow control &mdash; you&rsquo;ll feel it more.</div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Push-ups</div>
+      <div class="muscles">Primary: chest &middot; Secondary: front delts, triceps, core</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">10&ndash;15 reps</div><div class="chip">45&ndash;60 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_pushup">
+      <input type="file" accept="image/*" onchange="saveImg('pushup',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('pushup',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Hands slightly wider than shoulder-width</li>
+    <li>Body in a straight line &mdash; head to heels</li>
+    <li>Brace core like you&rsquo;re about to be punched</li>
+    <li>Lower until chest nearly touches floor</li>
+    <li>Elbows at ~45&deg; &mdash; not flared or tucked tight</li>
+    <li>Full lockout at top, don&rsquo;t let hips sag</li>
+  </ul></div>
+</div>
+
+<div class="ex nw">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Band Face Pulls <span class="nbadge">New</span></div>
+      <div class="muscles">Primary: rear delts, external rotators &middot; Secondary: mid traps, rhomboids</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">15&ndash;20 reps</div><div class="chip">45 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_face_pull">
+      <input type="file" accept="image/*" onchange="saveImg('face_pull',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('face_pull',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Anchor band at face height (door, post)</li>
+    <li>Step back until there&rsquo;s tension in the band</li>
+    <li>Pull toward your face, elbows high and wide</li>
+    <li>Hands should finish beside your ears</li>
+    <li>Pause at the end, squeeze rear delts hard</li>
+    <li>Use light resistance &mdash; this is corrective work</li>
+  </ul></div>
+  <div class="wo"><b>Why this matters:</b> Months of pressing builds dominant front delts. Face pulls balance the rear delts and rotators &mdash; this is injury prevention.</div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">High-Anchored Band Tricep Extension</div>
+      <div class="muscles">Primary: triceps (all 3 heads)</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">12&ndash;15 reps</div><div class="chip">45 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_tricep_ext">
+      <input type="file" accept="image/*" onchange="saveImg('tricep_ext',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('tricep_ext',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Anchor band high, above head height</li>
+    <li>Step forward, lean slightly forward</li>
+    <li>Keep upper arms pinned to your sides</li>
+    <li>Only the forearm moves &mdash; hinge at elbow</li>
+    <li>Full extension at bottom, hold 1 second</li>
+    <li>Slow return &mdash; 2&ndash;3 seconds back up</li>
+  </ul></div>
+</div>
+
+<!-- ═══ TUESDAY ═══ -->
+<div class="day-hdr">
+  <div class="badge bl">TUE</div>
+  <div><h2>Tuesday &mdash; Legs + Core</h2><p>Quads &middot; Glutes &middot; Hamstrings &middot; Core stability</p></div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Dumbbell Bulgarian Split Squat</div>
+      <div class="muscles">Primary: quads, glutes &middot; Secondary: hamstrings, hip flexors</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">10&ndash;15 reps each leg</div><div class="chip">90 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_split_squat">
+      <input type="file" accept="image/*" onchange="saveImg('split_squat',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('split_squat',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Rear foot elevated on sofa, chair, or step</li>
+    <li>Front foot far enough that shin stays vertical</li>
+    <li>Lower straight down &mdash; don&rsquo;t let knee drift inward</li>
+    <li>Back knee hovers just above the floor</li>
+    <li>Keep torso upright throughout</li>
+    <li>Drive through the front heel to stand</li>
+  </ul></div>
+  <div class="wo"><b>Watch out:</b> Front foot too close causes the knee to shoot past toes. Step further out than feels natural at first.</div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Glute Bridges</div>
+      <div class="muscles">Primary: glutes &middot; Secondary: hamstrings, lower back</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">15&ndash;20 reps</div><div class="chip">45&ndash;60 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_glute_bridge">
+      <input type="file" accept="image/*" onchange="saveImg('glute_bridge',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('glute_bridge',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Lie on back, feet flat, knees bent at ~90&deg;</li>
+    <li>Drive hips up by squeezing glutes hard</li>
+    <li>At top: hips, knees, shoulders in one line</li>
+    <li>Squeeze and hold at the top for 1&ndash;2 seconds</li>
+    <li>Lower slowly &mdash; 2&ndash;3 seconds down</li>
+    <li>To progress: place a dumbbell across your hips</li>
+  </ul></div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Dumbbell Romanian Deadlift (RDL)</div>
+      <div class="muscles">Primary: hamstrings, glutes &middot; Secondary: lower back, core</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">10&ndash;12 reps</div><div class="chip">75 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_rdl">
+      <input type="file" accept="image/*" onchange="saveImg('rdl',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('rdl',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Start standing, dumbbells in front of thighs</li>
+    <li>Hinge at hips &mdash; send them back, not down</li>
+    <li>Keep dumbbells close to your legs throughout</li>
+    <li>Back stays flat &mdash; not rounded</li>
+    <li>Feel a deep stretch in hamstrings at the bottom</li>
+    <li>Drive hips forward to return, squeeze glutes</li>
+  </ul></div>
+  <div class="wo"><b>Watch out:</b> This is a hinge, not a squat. If your lower back rounds, the weight is too heavy or you&rsquo;re going too deep.</div>
+</div>
+
+<div class="ex nw">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Dumbbell Step-Ups <span class="nbadge">New</span></div>
+      <div class="muscles">Primary: quads, glutes &middot; Secondary: hamstrings, single-leg stability</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">10&ndash;12 reps each leg</div><div class="chip">75 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_step_up">
+      <input type="file" accept="image/*" onchange="saveImg('step_up',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('step_up',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Use a sturdy chair, box, or stair (12&ndash;18&rdquo; high)</li>
+    <li>Place entire foot on step &mdash; not just the toe</li>
+    <li>Drive through the heel of the elevated foot</li>
+    <li>Don&rsquo;t push off the back foot &mdash; that&rsquo;s cheating</li>
+    <li>Stand fully upright at the top</li>
+    <li>Lower down slowly &mdash; 2&ndash;3 seconds</li>
+  </ul></div>
+  <div class="wo"><b>Why it&rsquo;s here:</b> Adds quad/glute volume that split squats and RDLs don&rsquo;t fully cover, and fixes left/right imbalances.</div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Plank</div>
+      <div class="muscles">Primary: transverse abdominis &middot; Secondary: shoulders, glutes</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">30&ndash;60 sec hold</div><div class="chip">45 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_plank">
+      <input type="file" accept="image/*" onchange="saveImg('plank',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('plank',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Forearms on floor, elbows under shoulders</li>
+    <li>Body in a straight line &mdash; no sagging or piking</li>
+    <li>Squeeze glutes and brace core the entire time</li>
+    <li>Look down at the floor &mdash; neutral neck</li>
+    <li>Breathe steadily &mdash; don&rsquo;t hold your breath</li>
+    <li>Stop when form breaks &mdash; quality over time</li>
+  </ul></div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Band Pallof Press</div>
+      <div class="muscles">Primary: anti-rotation core &middot; Secondary: obliques, transverse abdominis</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">10&ndash;12 reps each side</div><div class="chip">45 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_pallof">
+      <input type="file" accept="image/*" onchange="saveImg('pallof',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('pallof',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Anchor band at chest height to your side</li>
+    <li>Stand sideways to anchor, feet shoulder-width</li>
+    <li>Hold band at chest, press straight out</li>
+    <li>Resist the band pulling you toward the anchor</li>
+    <li>Hold extended position 1&ndash;2 seconds</li>
+    <li>Return to chest &mdash; that&rsquo;s one rep. Switch sides.</li>
+  </ul></div>
+</div>
+
+<!-- ═══ WEDNESDAY ═══ -->
+<div class="day-hdr">
+  <div class="badge bc">WED</div>
+  <div><h2>Wednesday &mdash; Steady Cardio</h2><p>30 min stationary bike &middot; HR 120&ndash;135 bpm</p></div>
+</div>
+<div class="cardio-card">
+  <div class="cardio-title">Steady state session</div>
+  <div class="irow"><div class="idot" style="background:#9FE1CB"></div><span><b>5 min</b> &mdash; Easy warm-up, build HR to ~110</span></div>
+  <div class="irow"><div class="idot" style="background:#1D9E75"></div><span><b>20 min</b> &mdash; Moderate effort, HR 120&ndash;135. Conversation pace</span></div>
+  <div class="irow"><div class="idot" style="background:#9FE1CB"></div><span><b>5 min</b> &mdash; Easy cool-down, HR back below 100</span></div>
+</div>
+
+<!-- ═══ THURSDAY ═══ -->
+<div class="day-hdr">
+  <div class="badge br">THU</div>
+  <div><h2>Thursday &mdash; Pull A</h2><p>Back &middot; Biceps &middot; Rear delts</p></div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Dumbbell Bent-Over Row</div>
+      <div class="muscles">Primary: lats, mid traps, rhomboids &middot; Secondary: rear delts, biceps</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">8&ndash;12 reps each arm</div><div class="chip">75 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_db_row">
+      <input type="file" accept="image/*" onchange="saveImg('db_row',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('db_row',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Brace one hand on wall, table, or knee</li>
+    <li>Back flat, nearly parallel to floor</li>
+    <li>Pull dumbbell toward your hip &mdash; not your shoulder</li>
+    <li>Lead with your elbow, not your hand</li>
+    <li>Squeeze shoulder blade at the top</li>
+    <li>Lower slowly, fully extending arm at bottom</li>
+  </ul></div>
+  <div class="wo"><b>Watch out:</b> Shrugging at the top. The movement is in the elbow, not the shoulder joint.</div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Band Lat Pulldowns</div>
+      <div class="muscles">Primary: lats &middot; Secondary: teres major, biceps</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">15&ndash;20 reps</div><div class="chip">60 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_lat_pulldown">
+      <input type="file" accept="image/*" onchange="saveImg('lat_pulldown',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('lat_pulldown',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Anchor band high overhead (door, ceiling anchor)</li>
+    <li>Kneel or sit, arms extended upward</li>
+    <li>Pull elbows down and back toward your hips</li>
+    <li>Think: &ldquo;elbows to back pockets&rdquo;</li>
+    <li>Slight lean back &mdash; 10&ndash;15&deg;, not more</li>
+    <li>Slow return &mdash; resist the band pulling arms up</li>
+  </ul></div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Band Pull-Aparts</div>
+      <div class="muscles">Primary: rear delts, rhomboids &middot; Secondary: mid traps, rotator cuff</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">15&ndash;20 reps</div><div class="chip">45 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_pull_apart">
+      <input type="file" accept="image/*" onchange="saveImg('pull_apart',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('pull_apart',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Hold band with both hands, arms extended forward</li>
+    <li>Pull band apart until it touches your chest</li>
+    <li>Keep arms straight &mdash; don&rsquo;t bend at elbow</li>
+    <li>Squeeze shoulder blades together at end</li>
+    <li>Slow and controlled &mdash; feel it in rear delts</li>
+    <li>Light band &mdash; this is high-rep corrective work</li>
+  </ul></div>
+</div>
+
+<div class="ex">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Dumbbell Bicep Curls</div>
+      <div class="muscles">Primary: biceps &middot; Secondary: brachialis, forearms</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">10&ndash;15 reps</div><div class="chip">60 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_bicep_curl">
+      <input type="file" accept="image/*" onchange="saveImg('bicep_curl',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('bicep_curl',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Start with arms fully extended, palms forward</li>
+    <li>Curl to shoulder height</li>
+    <li>Keep elbows pinned at your sides throughout</li>
+    <li>Supinate (rotate) wrist as you curl up</li>
+    <li>Squeeze the bicep hard at the top</li>
+    <li>3 seconds on the way down &mdash; no dropping</li>
+  </ul></div>
+</div>
+
+<!-- ═══ FRIDAY ═══ -->
+<div class="day-hdr">
+  <div class="badge br">FRI</div>
+  <div><h2>Friday &mdash; Pull B <span class="nbadge">Replaces Full Body Light</span></h2><p>Second back session &middot; Different angles to complement Thursday</p></div>
+</div>
+
+<div class="ex nw">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Chest-Supported Dumbbell Row</div>
+      <div class="muscles">Primary: mid/upper traps, rhomboids &middot; Secondary: rear delts</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">10&ndash;15 reps</div><div class="chip">75 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_chest_row">
+      <input type="file" accept="image/*" onchange="saveImg('chest_row',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('chest_row',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Lie face-down on a pillow stack or angled surface</li>
+    <li>Let arms hang straight down, holding dumbbells</li>
+    <li>Pull elbows up and back, squeezing shoulder blades</li>
+    <li>Elbows reach above your back level at the top</li>
+    <li>No momentum &mdash; chest stays on the surface</li>
+    <li>Slow descent, full stretch at the bottom</li>
+  </ul></div>
+  <div class="wo"><b>Why it&rsquo;s different:</b> Thursday&rsquo;s row hits the lats. This targets mid-back and traps from a completely different angle.</div>
+</div>
+
+<div class="ex nw">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Band Lat Pulldowns (close grip)</div>
+      <div class="muscles">Primary: lats &middot; Secondary: teres major, biceps</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">15&ndash;20 reps</div><div class="chip">60 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_lat_pulldown2">
+      <input type="file" accept="image/*" onchange="saveImg('lat_pulldown2',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('lat_pulldown2',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Same as Thursday &mdash; anchor high, pull elbows to hips</li>
+    <li>Use closer grip vs Thursday&rsquo;s wider grip</li>
+    <li>Focus on the stretch at the top of each rep</li>
+    <li>Control the band on the way back up</li>
+  </ul></div>
+</div>
+
+<div class="ex nw">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Hammer Curls</div>
+      <div class="muscles">Primary: brachialis, brachioradialis &middot; Secondary: biceps</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">10&ndash;12 reps</div><div class="chip">60 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_hammer_curl">
+      <input type="file" accept="image/*" onchange="saveImg('hammer_curl',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('hammer_curl',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Hold dumbbells with palms facing each other (neutral)</li>
+    <li>Curl up &mdash; wrists stay neutral, don&rsquo;t supinate</li>
+    <li>Elbows stay at your sides throughout</li>
+    <li>Squeeze at top, slow on the way down</li>
+    <li>Hits brachialis &mdash; adds thickness under the bicep</li>
+  </ul></div>
+</div>
+
+<div class="ex nw">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Band Pull-Aparts</div>
+      <div class="muscles">Primary: rear delts, rhomboids</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">15&ndash;20 reps</div><div class="chip">45 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_pull_apart2">
+      <input type="file" accept="image/*" onchange="saveImg('pull_apart2',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('pull_apart2',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Same as Thursday &mdash; great corrective volume to repeat</li>
+    <li>Try overhand grip for a slightly different feel</li>
+    <li>Light band, slow and controlled</li>
+  </ul></div>
+</div>
+
+<div class="ex nw">
+  <div class="ex-top">
+    <div>
+      <div class="ex-name">Side Plank Holds</div>
+      <div class="muscles">Primary: obliques &middot; Secondary: glutes, shoulder stability</div>
+      <div class="chips"><div class="chip">3 sets</div><div class="chip">30&ndash;45 sec each side</div><div class="chip">45 sec rest</div></div>
+    </div>
+    <div class="img-slot" id="slot_side_plank">
+      <input type="file" accept="image/*" onchange="saveImg('side_plank',this)">
+      <div class="placeholder"><div class="cam-icon">&#128247;</div><span>Tap to add form photo</span></div>
+      <button class="remove-btn" onclick="removeImg('side_plank',event)">&#215;</button>
+    </div>
+  </div>
+  <div class="cues"><div class="cues-title">Form cues</div><ul>
+    <li>Forearm on floor, elbow under shoulder</li>
+    <li>Hips up &mdash; straight line from head to feet</li>
+    <li>Don&rsquo;t let hips sag toward floor</li>
+    <li>Top arm extended up or resting on hip</li>
+    <li>Brace obliques &mdash; imagine pushing the floor away</li>
+    <li>Keep breathing steadily throughout</li>
+  </ul></div>
+</div>
+
+<!-- ═══ SATURDAY ═══ -->
+<div class="day-hdr">
+  <div class="badge bc">SAT</div>
+  <div><h2>Saturday &mdash; Interval Cardio</h2><p>35 min &middot; HR stays &le;150 bpm at peaks</p></div>
+</div>
+<div class="cardio-card">
+  <div class="cardio-title">Interval session &mdash; 35 min total</div>
+  <div class="irow"><div class="idot" style="background:#9FE1CB"></div><span><b>5 min</b> &mdash; Easy warm-up, HR below 115</span></div>
+  <div class="irow"><div class="idot" style="background:#EF9F27"></div><span><b>1 min on</b> &mdash; Moderate-hard push, HR 135&ndash;148</span></div>
+  <div class="irow"><div class="idot" style="background:#9FE1CB"></div><span><b>1 min easy</b> &mdash; Recovery spin, HR drops back toward 115</span></div>
+  <div class="irow"><div class="idot" style="background:#888"></div><span>Repeat for <b>8&ndash;10 rounds</b></span></div>
+  <div class="irow"><div class="idot" style="background:#9FE1CB"></div><span><b>5 min</b> &mdash; Easy cool-down, HR fully drops before stopping</span></div>
+</div>
+<div class="green-note">
+  <b>Heart rate rule:</b>
+  <p>If HR hits 150 during the hard interval, ease off immediately. The goal is to approach the ceiling, not exceed it. Over weeks the same effort will produce a lower HR &mdash; that&rsquo;s your fitness improving.</p>
+</div>
+
+<!-- ═══ OVERLOAD LOG ═══ -->
+<div class="section-title">Progressive overload log</div>
+<p style="font-size:13px;color:var(--g400);margin-bottom:1rem">When you hit the top of the rep range on all 3 sets with good form &mdash; increase weight next session.</p>
+<div class="overload-wrap">
+  <table>
+    <thead><tr><th>Exercise</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr></thead>
+    <tbody>
+      <tr><td>Floor Press</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td></tr>
+      <tr><td>Shoulder Press</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td></tr>
+      <tr><td>Bulgarian Split Squat</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td></tr>
+      <tr><td>Step-Ups</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td></tr>
+      <tr><td>Romanian Deadlift</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td></tr>
+      <tr><td>Bent-Over Row</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td></tr>
+      <tr><td>Chest-Supported Row</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td></tr>
+      <tr><td>Bicep Curls</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td></tr>
+      <tr><td>Hammer Curls</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td><td class="ih">__ lb &times; __</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  <p>Generated for <b>Kyle</b> &middot; May 2026 &middot; Heart rate ceiling: <b>150 bpm.</b> Consult your cardiologist before significantly changing loading given aortic stenosis.</p>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+const STORE = 'kyle_workout_imgs';
+
+function getAllImgs() {
+  try { return JSON.parse(localStorage.getItem(STORE) || '{}'); }
+  catch(e) { return {}; }
+}
+
+function saveImg(key, input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const data = e.target.result;
+    const all = getAllImgs();
+    all[key] = data;
+    localStorage.setItem(STORE, JSON.stringify(all));
+    renderSlot(key, data);
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function removeImg(key, event) {
+  event.stopPropagation();
+  event.preventDefault();
+  const all = getAllImgs();
+  delete all[key];
+  localStorage.setItem(STORE, JSON.stringify(all));
+  const slot = document.getElementById('slot_' + key);
+  if (!slot) return;
+  const existing = slot.querySelector('img');
+  if (existing) existing.remove();
+  slot.classList.remove('has-img');
+}
+
+function renderSlot(key, dataUrl) {
+  const slot = document.getElementById('slot_' + key);
+  if (!slot) return;
+  let img = slot.querySelector('img');
+  if (!img) {
+    img = document.createElement('img');
+    img.alt = key + ' form photo';
+    slot.appendChild(img);
+  }
+  img.src = dataUrl;
+  slot.classList.add('has-img');
+}
+
+function loadAllImgs() {
+  const all = getAllImgs();
+  Object.entries(all).forEach(([key, dataUrl]) => renderSlot(key, dataUrl));
+}
+
+document.addEventListener('DOMContentLoaded', loadAllImgs);
+</script>
+</body>
+</html>
